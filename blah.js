@@ -1,0 +1,110 @@
+// code to seperate digits in an array to make each value one digit
+/*
+let nums = [7, 1, 3, 9];
+let answer = [];
+
+var separateDigits = function (nums) {
+  nums.forEach((element) => {
+    let arr = [];
+    while (element >= 1) {
+      arr.push(Math.floor(element % 10));
+      element = element / 10;
+    }
+    arr = arr.reverse();
+    arr.forEach((i) => {
+      answer.push(i);
+    });
+  });
+};
+
+separateDigits(nums);
+console.log(answer);
+*/
+
+// code to merge to arrays then find the median of their elements
+/*
+let nums1 = [2, 2, 4, 4];
+let nums2 = [2, 2, 2, 4, 4];
+
+var findMedianSortedArrays = function (nums1, nums2) {
+  const merged = [...nums1, ...nums2];
+  console.log(merged);
+  const sum = merged.reduce((acc, current) => acc + current);
+  let median = sum / merged.length;
+  return median;
+};
+
+console.log(findMedianSortedArrays(nums1, nums2));
+*/
+
+// code to to convert roman numerals to integers
+/*
+var romanToInt = function (s) {
+  let answer = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "I") {
+      answer += 1;
+    }
+    if (s[i] === "V" && s[i - 1] === "I") {
+      answer += 3;
+    } else if (s[i] === "V") {
+      answer += 5;
+    }
+    if (s[i] === "X" && s[i - 1] === "I") {
+      answer += 8;
+    } else if (s[i] === "X") {
+      answer += 10;
+    }
+    if (s[i] === "L" && s[i - 1] === "X") {
+      answer += 30;
+    } else if (s[i] === "L") {
+      answer += 50;
+    }
+    if (s[i] === "C" && s[i - 1] === "X") {
+      answer += 80;
+    } else if (s[i] === "C") {
+      answer += 100;
+    }
+    if (s[i] === "D" && s[i - 1] === "C") {
+      answer += 300;
+    } else if (s[i] === "D") {
+      answer += 500;
+    }
+    if (s[i] === "M" && s[i - 1] === "C") {
+      answer += 800;
+    } else if (s[i] === "M") {
+      answer += 1000;
+    }
+  }
+
+  return answer;
+};
+
+console.log(romanToInt("XIV"));
+console.log(romanToInt("III"));
+console.log(romanToInt("LVIII"));
+console.log(romanToInt("MCMXCIV"));
+console.log(romanToInt("V"));
+console.log(romanToInt("XX"));
+*/
+
+// find the minimum in a rotated array
+
+let nums = [2, 2, 2, 0, 1];
+
+var findMin = (nums) => {
+  // check which elemnt is smaller, first or last
+  let min = nums[0];
+  if (nums[0] >= nums[nums.length - 1]) {
+    for (let i = nums.length - 1; i >= 0; i--) {
+      if (nums[i] < nums[i - 1]) {
+        min = nums[i];
+        break;
+      }
+    }
+  }
+  return min;
+};
+
+console.log(findMin(nums));
+console.log(nums[nums.length - 1]);
