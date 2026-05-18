@@ -72,7 +72,7 @@ h3 {
   display: block;
   margin: 40px 0;
   padding-left: 30px;
-  border-left: 6px solid crimson;
+  border-left: 6px solid rgb(0, 0, 0);
 }
 
 blogs a:hover h3 {

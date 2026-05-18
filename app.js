@@ -2,8 +2,7 @@
 const express = require("express");
 const morgan = require("morgan");
 const mongoose = require("mongoose");
-
-const Blog = require("./models/blog");
+const blogRouters = require("./routes/blogRoutes");
 
 //express app
 const app = express();
@@ -26,11 +25,12 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(morgan("dev"));
 
-//routes
+// main page route
 app.get("/", (req, res) => {
   res.redirect("/blogs");
 });
 
+// about page route
 app.get("/about", (req, res) => {
   res.render("about", { title: "  About" });
 });
@@ -40,56 +40,8 @@ app.get("/about-kaizen", (req, res) => {
   res.redirect("/about");
 });
 
-//creat a blog route
-app.get("/blogs/create", (req, res) => {
-  res.render("create", { title: "Create a new Blog" });
-});
-
-app.get("/blogs", (req, res) => {
-  Blog.find()
-    .sort({ createdAt: -1 })
-    .then((result) => {
-      res.render("index", { title: "All Blogs", blogs: result });
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-});
-
-app.post("/blogs", (req, res) => {
-  const blog = new Blog(req.body);
-  blog
-    .save()
-    .then((result) => {
-      res.redirect("/blogs");
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-});
-
-app.get("/blogs/:id", (req, res) => {
-  const id = req.params.id;
-  Blog.findById(id)
-    .then((result) => {
-      res.render("details", { blog: result, title: "Blog Details" });
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-});
-
-app.delete("/blogs/:id", (req, res) => {
-  const id = req.params.id;
-
-  Blog.findByIdAndDelete(id)
-    .then((result) => {
-      res.json({ redirect: "/blogs" });
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-});
+// blog routes
+app.use("/blogs", blogRouters);
 
 //404 page
 app.use((req, res) => {

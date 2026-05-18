@@ -23,14 +23,19 @@ console.log(answer);
 
 // code to merge to arrays then find the median of their elements
 /*
-let nums1 = [2, 2, 4, 4];
-let nums2 = [2, 2, 2, 4, 4];
+let nums1 = [1, 2];
+let nums2 = [3, 4];
 
 var findMedianSortedArrays = function (nums1, nums2) {
-  const merged = [...nums1, ...nums2];
-  console.log(merged);
-  const sum = merged.reduce((acc, current) => acc + current);
-  let median = sum / merged.length;
+  let median;
+  const merged = [...nums1, ...nums2].sort((a, b) => a - b);
+  let mid = Math.floor((merged.length - 1) / 2);
+
+  if (merged.length % 2 === 0) {
+    median = (merged[mid] + merged[mid + 1]) / 2;
+  } else {
+    median = merged[mid];
+  }
   return median;
 };
 
@@ -89,8 +94,8 @@ console.log(romanToInt("XX"));
 */
 
 // find the minimum in a rotated array
-
-let nums = [2, 2, 2, 0, 1];
+/*
+let nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
 
 var findMin = (nums) => {
   // check which elemnt is smaller, first or last
@@ -107,4 +112,5 @@ var findMin = (nums) => {
 };
 
 console.log(findMin(nums));
-console.log(nums[nums.length - 1]);
+console.log(nums.length);
+*/
