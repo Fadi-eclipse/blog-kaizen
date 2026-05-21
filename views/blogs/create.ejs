@@ -4,7 +4,7 @@
   <body>
     <%- include('../partials/nav.ejs') %>
 
-    <div class="create-blog content">
+    <div class="create-blog content" id="chat">
       <form action="/blogs" method="POST">
         <lapel for="title">Blog title:</lapel>
         <input type="text" id="title" name="title" required />
@@ -12,10 +12,23 @@
         <input type="text" id="snippet" name="snippet" required />
         <lapel for="body">Blog body:</lapel>
         <textarea id="body" name="body" required></textarea>
-        <button>Submit</button>
+        <button id="subbtn">Submit</button>
       </form>
     </div>
 
     <%- include('../partials/footer.ejs') %>
+    <script src="/chat.js"></script>
+    <script>
+      subbtn.onclick = async () => {
+        subbtn.disabled = false;
+        setTimeout(() => {
+          subbtn.disabled = true;
+        }, 100);
+      };
+
+      document.getElementById("subbtn").addEventListener("click", () => {
+        socket.emit("chat", {});
+      });
+    </script>
   </body>
 </html>

@@ -35,6 +35,7 @@ const blog_create_post = (req, res) => {
   blog
     .save()
     .then((result) => {
+      req.app.get("io").emit("blog-created", result);
       res.redirect("/blogs");
     })
     .catch((error) => {
@@ -47,6 +48,7 @@ const blog_delete = (req, res) => {
 
   Blog.findByIdAndDelete(id)
     .then((result) => {
+      req.app.get("io").emit("blog-deleted", id);
       res.json({ redirect: "/blogs" });
     })
     .catch((error) => {

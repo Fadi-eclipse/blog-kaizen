@@ -3,6 +3,7 @@ const express = require("express");
 const morgan = require("morgan");
 const mongoose = require("mongoose");
 const blogRouters = require("./routes/blogRoutes");
+const socketIo = require("socket.io");
 
 //express app
 const app = express();
@@ -10,10 +11,11 @@ const app = express();
 //connect to mongodb
 const dbURI =
   "mongodb+srv://kaizen:6767@nodedb.sm9tx1b.mongodb.net/nodeDB?appName=nodeDB";
-mongoose
-  .connect(dbURI)
-  .then((result) => app.listen(3000)) // listen for requests after connecting to db
-  .catch((error) => console.log(error));
+mongoose.connect(dbURI);
+
+const server = app.listen(3000, () => {
+  console.log("listening to request on port 3000");
+});
 
 //register view engine
 app.set("view engine", "ejs");
@@ -38,6 +40,14 @@ app.get("/about", (req, res) => {
 //redirects
 app.get("/about-kaizen", (req, res) => {
   res.redirect("/about");
+});
+
+//Socket setup
+const io = socketIo(server);
+app.set("io", io);
+
+io.on("connection", (socket) => {
+  console.log("made socket connection", socket.id);
 });
 
 // blog routes

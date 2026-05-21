@@ -3,24 +3,25 @@
 
   <body>
     
-<%- include('../partials/nav.ejs') %>
-
-    <div class="blogs content">
+<%- include('../partials/nav.ejs') %>  
+<div class="blogs content" data-live-blogs>
       <h2>All Blogs</h2>
-      <% if (blogs.length > 0) { %>
-        <% blogs.forEach(blog => { %>
-          <a class="single" href="/blogs/<%=blog._id%>">
-        <h3 class="title"><%= blog.title%></h3>
-        <p class="snippet"><%= blog.snippet%></p>
-        </a>
-        <% })%>
+      <div class="blog-list">
+        <% if (blogs.length > 0) { %>
+          <% blogs.forEach(blog => { %>
+            <a class="single" data-blog-id="<%= blog._id %>" href="/blogs/<%= blog._id %>">
+              <h3 class="title"><%= blog.title %></h3>
+              <p class="snippet"><%= blog.snippet %></p>
+            </a>
+          <% }) %>
         <% } else { %>
-          <p>There are no blogs to display...</p>
-          <% } %>
-
+          <p class="empty-blog-message">There are no blogs to display...</p>
+        <% } %>
+      </div>
     </div>
 
 
     <%- include('../partials/footer.ejs') %>
+    <script src="/chat.js"></script>
   </body>
 </html>
