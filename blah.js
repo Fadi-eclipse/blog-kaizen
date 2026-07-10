@@ -114,3 +114,28 @@ var findMin = (nums) => {
 console.log(findMin(nums));
 console.log(nums.length);
 */
+
+// find the indices of the target in a rotated array
+
+/*
+const nums = [4, 5, 6, 7, 0, 1, 2];
+
+const search = (nums, target) => {
+  if (nums[nums.length] <= nums[0]) {
+    for (let i = nums.length; i > 0; i--) {
+      if (nums[i] === target) {
+        return i;
+      }
+    }
+  } else {
+    for (let i = 0; i <= nums.length; i++) {
+      if (nums[i] === target) {
+        return i;
+      }
+    }
+  }
+  return -1;
+};
+
+console.log(search(nums, 4));
+*/

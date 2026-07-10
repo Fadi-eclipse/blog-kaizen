@@ -4,13 +4,13 @@ const morgan = require("morgan");
 const mongoose = require("mongoose");
 const blogRouters = require("./routes/blogRoutes");
 const socketIo = require("socket.io");
+require("dotenv").config();
 
 //express app
 const app = express();
 
 //connect to mongodb
-const dbURI =
-  "mongodb+srv://kaizen:6767@nodedb.sm9tx1b.mongodb.net/nodeDB?appName=nodeDB";
+const dbURI = process.env.MONGODBURI;
 mongoose.connect(dbURI);
 
 const server = app.listen(3000, () => {
